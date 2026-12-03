@@ -159,7 +159,6 @@
         'revenue-reactivation-sprint': 'QnUSNve57MezdYOWuzxx'
       };
       var FALLBACK_FORM_ID = 'PvJud6C8sXjsJPS97Fbj';
-      var SPRINT_UPLOAD_FORM_ID = 'HXjurL7Xh1rvsBlaQbRU';
       var params = new URLSearchParams(window.location.search);
       var slug = params.get('item') || '';
       var name = Object.prototype.hasOwnProperty.call(ITEMS, slug) ? ITEMS[slug] : '';
@@ -175,7 +174,7 @@
         if (steps) {
           steps.innerHTML = '<li><span class="num">1</span><div><strong>We confirm your business details</strong><p>Use the form below.</p></div></li>'
             + '<li><span class="num">2</span><div><strong>We set up your 1APP number</strong><p>Then we help you forward calls. The two weeks start when call forwarding goes live.</p></div></li>'
-            + '<li><span class="num">3</span><div><strong>A customer list is optional</strong><p>If call volume is low we may ask for one later. You do not have to provide it. If you do, it goes through the secure upload.</p></div></li>';
+            + '<li><span class="num">3</span><div><strong>A customer list is optional</strong><p>If call volume is low we may ask for one later. You do not have to provide it. If you do, we\'ll send you a secure upload link.</p></div></li>';
         }
       } else {
         if (name) heading.textContent = "You're in. Thanks for ordering " + name + '.';
@@ -251,18 +250,6 @@
       }
 
       loadOnboardingForm(document.getElementById('onboarding-form'), FORM_ID, '1APP onboarding form');
-
-      if (slug === 'revenue-reactivation-sprint') {
-        var uploadSection = document.getElementById('upload-section');
-        var uploadTitle = document.getElementById('upload-title');
-        uploadTitle.textContent = 'Optional secure upload';
-        var uploadNote = document.createElement('p');
-        uploadNote.className = 'booking-note';
-        uploadNote.textContent = 'A customer list is not required to start. If call volume is low we may ask for one later. You are not obliged to provide it. If you do, use this secure upload.';
-        uploadSection.insertBefore(uploadNote, uploadSection.querySelector('.panel'));
-        uploadSection.hidden = false;
-        loadOnboardingForm(document.getElementById('upload-form'), SPRINT_UPLOAD_FORM_ID, 'Optional secure upload for a customer list');
-      }
 
       var BOOKING_CALENDAR_ID = 'X6hlzdw5iBClzm8yGBNz';
 
