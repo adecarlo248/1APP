@@ -81,7 +81,7 @@
     </section>
 
     <section id="upload-section" aria-labelledby="upload-title" hidden>
-      <h2 id="upload-title">Upload your contact list</h2>
+      <h2 id="upload-title">Optional secure upload</h2>
       <div class="panel">
         <div id="upload-form"></div>
       </div>
@@ -152,8 +152,18 @@
       var name = Object.prototype.hasOwnProperty.call(ITEMS, slug) ? ITEMS[slug] : '';
       var heading = document.getElementById('thanks');
       if (slug === 'revenue-reactivation-sprint') {
-        heading.textContent = "Thanks for starting your Revenue Reactivation Sprint trial.";
-        document.title = "Revenue Reactivation Sprint trial | 1APP";
+        heading.textContent = "Thanks for starting your two weeks.";
+        document.title = "Two weeks free | 1APP";
+        var kicker = document.querySelector('.kicker');
+        if (kicker) kicker.textContent = 'Two weeks free';
+        var lead = document.querySelector('.lead');
+        if (lead) lead.textContent = "We'll confirm your business details, set up your 1APP number, and help you forward calls. There is no card, no billing, and no usage costs during the two weeks.";
+        var steps = document.querySelector('.steps');
+        if (steps) {
+          steps.innerHTML = '<li><span class="num">1</span><div><strong>We confirm your business details</strong><span>Use the form below.</span></div></li>'
+            + '<li><span class="num">2</span><div><strong>We set up your 1APP number</strong><span>Then we help you forward calls. The two weeks start when call forwarding goes live.</span></div></li>'
+            + '<li><span class="num">3</span><div><strong>A customer list is optional</strong><span>If call volume is low we may ask for one later. You do not have to provide it. If you do, it goes through the secure upload.</span></div></li>';
+        }
       } else {
         if (name) heading.textContent = "You're in. Thanks for ordering " + name + '.';
         document.title = (name ? name + ' order' : 'Thanks for your order') + ' | 1APP';
@@ -231,8 +241,14 @@
 
       if (slug === 'revenue-reactivation-sprint') {
         var uploadSection = document.getElementById('upload-section');
+        var uploadTitle = document.getElementById('upload-title');
+        uploadTitle.textContent = 'Optional secure upload';
+        var uploadNote = document.createElement('p');
+        uploadNote.className = 'booking-note';
+        uploadNote.textContent = 'A customer list is not required to start. If call volume is low we may ask for one later. You are not obliged to provide it. If you do, use this secure upload.';
+        uploadSection.insertBefore(uploadNote, uploadSection.querySelector('.panel'));
         uploadSection.hidden = false;
-        loadOnboardingForm(document.getElementById('upload-form'), SPRINT_UPLOAD_FORM_ID, 'Upload your contact list');
+        loadOnboardingForm(document.getElementById('upload-form'), SPRINT_UPLOAD_FORM_ID, 'Optional secure upload for a customer list');
       }
 
       var BOOKING_CALENDAR_ID = 'X6hlzdw5iBClzm8yGBNz';
