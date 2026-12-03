@@ -110,9 +110,10 @@
       padding: clamp(26px, 5vw, 52px);
     }
     .updated { color: var(--muted); font-weight: 800; margin-bottom: 26px; }
-    h2 { color: var(--navy); font-size: 26px; line-height: 1.2; margin: 34px 0 12px; letter-spacing: -0.6px; }
+    h2 { color: var(--navy); font-size: 26px; line-height: 1.2; margin: 34px 0 12px; letter-spacing: -0.6px; scroll-margin-top: 96px; }
     h2:first-of-type { margin-top: 0; }
     p, li { color: #344156; font-size: 16px; }
+    p + p { margin-top: 12px; }
     ul { margin: 10px 0 0 22px; }
     li { margin: 8px 0; }
     strong { color: var(--navy); }
@@ -137,9 +138,14 @@
     footer a { color: var(--navy); font-weight: 800; }
     .footer-bottom { margin-top: 16px; color: #8a94a5; font-size: 14px; }
     @media (max-width: 720px) {
-      .nav { height: auto; padding: 18px 0; align-items: flex-start; }
-      .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
-      .button { width: 100%; }
+      .nav { width: min(100% - 28px, 1080px); height: auto; min-height: 64px; padding: 10px 0; align-items: center; }
+      .brand img { width: 120px; }
+      .nav-links { flex-wrap: nowrap; justify-content: flex-end; gap: 8px; }
+      .nav-links a:not(.button) { display: none; }
+      .button { width: auto; min-height: 44px; padding: 10px 14px; font-size: 14px; }
+      main { width: min(100% - 28px, 920px); margin: 28px auto 48px; }
+      .content-card { padding: 22px 18px; }
+      h2 { font-size: 22px; scroll-margin-top: 84px; }
     }
   </style>
 </head>
@@ -192,11 +198,18 @@
       <p>Monthly packages bill automatically each month. Late or failed payments may result in paused work, suspended services, or account restrictions. The Revenue Reactivation Sprint does not bill automatically and does not roll into a monthly plan.</p>
 
       <h2>5.1 Revenue Reactivation Sprint</h2>
-      <p>The Revenue Reactivation Sprint Period is 14 calendar days of Inbound Proof Services: AI voice on calls forwarded to a 1APP number, missed-call text-back with a booking link, and calendar booking of the resulting appointments. The Sprint Period starts on the day call forwarding to the 1APP number goes live, after the agreement is signed, the business details needed for setup are provided, the 1APP number and the client's calendar are connected, call forwarding is set up, and testing has passed. 1APP confirms that date in writing. A payment card, a customer list, and a contact-data attestation are not required to sign or to go live. There is no billing and there are no usage costs during the Sprint Period.</p>
+      <p>The Revenue Reactivation Sprint Period is 14 calendar days of Inbound Proof Services: AI voice on calls forwarded to a 1APP number, missed-call text-back with a booking link, and calendar booking of the resulting appointments.</p>
+      <p>The Sprint Period starts on the day call forwarding to the 1APP number goes live, after the agreement is signed, the business details needed for setup are provided, the 1APP number and the client's calendar are connected, call forwarding is set up, and testing has passed. 1APP confirms that date in writing.</p>
+      <p>A payment card, a customer list, and a contact-data attestation are not required to sign or to go live. There is no billing and there are no usage costs during the Sprint Period.</p>
       <p>A job that originates from a forwarded inbound call, an AI voice interaction, or a missed-call text-back during the Sprint Period is free proof. It is not a Verified Job and is not billable. This remains true even if the same customer is later included in a list campaign.</p>
-      <p>A customer list is optional. 1APP may ask for one during the Sprint Period if inbound call volume is low. The client is not obliged to provide a list. A usable list of at least 50 past leads or customers is not required to start. If the client agrees in writing to the optional list campaign, the 5% fee, attribution, reporting, and the setup credit apply only to Verified Jobs from that campaign. The agreed margin is fixed in writing for the client's trade. The fee is that percentage of the pre-tax invoice, including progress invoices and change orders. The invoice is the only proof. There is no cap on those fees. A verified job on that campaign is a signed contract or a paid invoice from a contact that campaign reached, from that contact's first list message through 90 days after the Sprint Period ends. Only invoices issued within 12 months after the Sprint Period ends are billable. Bookings, no-shows, or estimates that do not become jobs are not billable. Cancelled or fully refunded jobs are not charged. If a fee was already invoiced for that job, it is credited.</p>
-      <p>On the optional list campaign only, the client reports each verified job within 7 days and provides a final report 14 days after the attribution window ends. The client has 7 days to dispute an invoice. 1APP issues invoices during the attribution and true-up period. Invoices are due 7 days after the invoice date. HST is extra and shown separately. Every fee paid on that campaign is credited toward the setup fee of a later 1APP package, up to $2,000. The credit never expires. It applies to setup only, not to monthly fees. It is not cash, not a gift card, not refundable, and not transferable. It is applied before HST. No new list contacts are messaged after the Sprint Period ends. 1APP does not send live list messages until the client has agreed in writing to that step, and any list is received only through 1APP's secure upload.</p>
-      <p>No payment card is required to sign or to start the Sprint. A payment card is placed on file only if the client agrees in writing to continue with 1APP after the 14-day Sprint Period. The Sprint never bills automatically: 1APP will not charge a payment card without the client's separate written authorization. The Sprint does not roll into a monthly plan. Appointments booked during the Sprint Period stay active after day 14. Any further 1APP service after the Sprint Period requires a separate written agreement. Regulated industries require a separate compliance review before launch, and before any list messages if the list step is used.</p>
+      <p>A customer list is optional. 1APP may ask for one during the Sprint Period if inbound call volume is low. The client is not obliged to provide a list. A usable list of at least 50 past leads or customers is not required to start.</p>
+      <p>If the client agrees in writing to the optional list campaign, the 5% fee, attribution, reporting, and the setup credit apply only to Verified Jobs from that campaign. The agreed margin is fixed in writing for the client's trade. The fee is that percentage of the pre-tax invoice, including progress invoices and change orders. The invoice is the only proof. There is no cap on those fees.</p>
+      <p>A verified job on that campaign is a signed contract or a paid invoice from a contact that campaign reached, from that contact's first list message through 90 days after the Sprint Period ends. Only invoices issued within 12 months after the Sprint Period ends are billable. Bookings, no-shows, or estimates that do not become jobs are not billable. Cancelled or fully refunded jobs are not charged. If a fee was already invoiced for that job, it is credited.</p>
+      <p>On the optional list campaign only, the client reports each verified job within 7 days and provides a final report 14 days after the attribution window ends. The client has 7 days to dispute an invoice. 1APP issues invoices during the attribution and true-up period. Invoices are due 7 days after the invoice date. HST is extra and shown separately.</p>
+      <p>Every fee paid on that campaign is credited toward the setup fee of a later 1APP package, up to $2,000. The credit never expires. It applies to setup only, not to monthly fees. It is not cash, not a gift card, not refundable, and not transferable. It is applied before HST.</p>
+      <p>No new list contacts are messaged after the Sprint Period ends. 1APP does not send live list messages until the client has agreed in writing to that step, and any list is received only through 1APP's secure upload.</p>
+      <p>No payment card is required to sign or to start the Sprint. A payment card is placed on file only if the client agrees in writing to continue with 1APP after the 14-day Sprint Period. The Sprint never bills automatically: 1APP will not charge a payment card without the client's separate written authorization.</p>
+      <p>The Sprint does not roll into a monthly plan. Appointments booked during the Sprint Period stay active after day 14. Any further 1APP service after the Sprint Period requires a separate written agreement. Regulated industries require a separate compliance review before launch, and before any list messages if the list step is used.</p>
       <p>If the client provides a list, the client is responsible for consent to contact under CASL, for providing only contacts it is authorized to contact, for removing known opt-outs, and for honouring opt-out requests. 1APP does not guarantee replies, appointments, jobs, or revenue. Website work, paid advertising, ongoing CRM service after the Sprint Period, sales closing, trade estimating, broader automation, integrations, data remediation, custom development, and ongoing services after the Sprint Period are outside the Sprint unless separately agreed in writing.</p>
 
       <h2>6. Cancellations and refunds</h2>
