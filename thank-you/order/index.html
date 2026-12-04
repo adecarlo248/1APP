@@ -17,19 +17,23 @@
     body{background:#f5f8fc;color:#13233d;font-family:"Plus Jakarta Sans",Arial,sans-serif;line-height:1.5}
     h1,h2,h3{font-family:Sora,"Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
     a{color:inherit}
-    .nav{position:sticky;top:0;z-index:20;border-bottom:1px solid #dce4ee;background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
-    .nav-inner{width:min(880px,calc(100% - 32px));margin:0 auto;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .nav img{height:42px;width:auto;display:block}
-    .nav a.book{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:11px;background:linear-gradient(135deg,#f2cd57,#d4a72c);color:#062653;font-weight:800;text-decoration:none}
-    main{width:min(880px,calc(100% - 32px));margin:0 auto;padding:28px 0 48px}
+    .nav{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(220,228,238,.9);background:rgba(255,255,255,.92);backdrop-filter:blur(16px)}
+    .nav-inner{width:min(1160px,calc(100% - 40px));margin:0 auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand img{display:block;width:auto;height:49px}
+    .nav-links{display:flex;align-items:center;gap:25px;font-size:.88rem;font-weight:700;color:#42546a}
+    .nav-links a{text-decoration:none}
+    .nav-links a:hover{color:#062653}
+    .btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:0;border-radius:11px;padding:13px 19px;font-size:.9rem;font-weight:800;text-decoration:none}
+    .btn-gold{background:linear-gradient(135deg,#f2cd57,#d4a72c);color:#062653;box-shadow:0 8px 24px rgba(212,167,44,.28)}
+    main{width:min(880px,calc(100% - 40px));margin:0 auto;padding:36px 0 56px}
     .kicker{margin:0;color:#9b7419;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
     h1{margin:10px 0 0;color:#062653;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.12}
     .lead{margin:14px 0 0;color:#586a81;font-size:1.05rem}
     .steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
-    .steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:16px;border:1px solid #dce4ee;border-radius:16px;background:#fff}
-    .num{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#062653;color:#f2cd57;font-weight:800}
-    .steps strong{display:block;color:#062653;font-size:1.05rem}
-    .steps span{display:block;margin-top:4px;color:#586a81;font-size:.95rem}
+    .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;border:1px solid #dce4ee;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(6,38,83,.06)}
+    .steps .num{display:grid;place-items:center;width:44px;height:44px;margin:0;border-radius:12px;background:#062653;color:#f2cd57;font-family:Sora,"Plus Jakarta Sans",sans-serif;font-size:1.05rem;font-weight:800;line-height:1}
+    .steps strong{display:block;color:#062653;font-size:1.02rem;line-height:1.3}
+    .steps p{margin:4px 0 0;color:#586a81;font-size:.95rem;line-height:1.45}
     section{margin-top:28px}
     h2{margin:0;color:#062653;font-size:1.45rem}
     .panel{margin-top:12px;padding:18px;border:1px solid #dce4ee;border-radius:18px;background:#fff}
@@ -50,17 +54,26 @@
     footer{border-top:1px solid #dce4ee;background:#fff;padding:28px 16px 40px}
     footer p{width:min(880px,100%);margin:0 auto;color:#586a81;font-size:1rem}
     footer a{color:#062653;font-weight:800;text-decoration:none}
-    @media(max-width:414px){
-      .nav-inner,main{width:min(100% - 28px,880px)}
-      .nav a.book{padding:10px 12px;font-size:.9rem}
+    @media(max-width:980px){.nav-links{display:none}}
+    @media(max-width:700px){
+      .nav-inner,main{width:min(100% - 28px,1160px)}
+      .nav-inner{min-height:64px}
+      .brand img{height:43px}
+      .btn{padding:12px 15px}
     }
   </style>
 </head>
 <body>
   <header class="nav">
     <div class="nav-inner">
-      <a href="/" aria-label="1APP home"><img src="/assets/logo.png" alt="1APP"></a>
-      <a class="book" href="/book-demo/">Book a demo</a>
+      <a class="brand" href="/" aria-label="1APP home"><img src="/assets/logo.png" alt="1APP"></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/revenue-reactivation-sprint/">Sprint</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <a class="btn btn-gold" href="/book-demo/">Book a demo</a>
     </div>
   </header>
   <main>
@@ -68,9 +81,9 @@
     <h1 id="thanks">Thanks for your order.</h1>
     <p class="lead">This is a done-for-you 1APP build. Finish the short form, then book the setup call. We build it and walk you through it.</p>
     <ol class="steps">
-      <li><span class="num">1</span><div><strong>Tell us about your business</strong><span>The form below. About 5 minutes.</span></div></li>
-      <li><span class="num">2</span><div><strong>Book your setup call</strong><span>Pick a time that works. We use it to build around how you already work.</span></div></li>
-      <li><span class="num">3</span><div><strong>We build it and walk you through it</strong><span>1APP sets it up, tests it, and shows you the finished system.</span></div></li>
+      <li><span class="num">1</span><div><strong>Tell us about your business</strong><p>The form below. About 5 minutes.</p></div></li>
+      <li><span class="num">2</span><div><strong>Book your setup call</strong><p>Pick a time that works. We use it to build around how you already work.</p></div></li>
+      <li><span class="num">3</span><div><strong>We build it and walk you through it</strong><p>1APP sets it up, tests it, and shows you the finished system.</p></div></li>
     </ol>
 
     <section aria-labelledby="form-title">
@@ -81,7 +94,7 @@
     </section>
 
     <section id="upload-section" aria-labelledby="upload-title" hidden>
-      <h2 id="upload-title">Upload your contact list</h2>
+      <h2 id="upload-title">Optional secure upload</h2>
       <div class="panel">
         <div id="upload-form"></div>
       </div>
@@ -152,8 +165,18 @@
       var name = Object.prototype.hasOwnProperty.call(ITEMS, slug) ? ITEMS[slug] : '';
       var heading = document.getElementById('thanks');
       if (slug === 'revenue-reactivation-sprint') {
-        heading.textContent = "Thanks for starting your Revenue Reactivation Sprint trial.";
-        document.title = "Revenue Reactivation Sprint trial | 1APP";
+        heading.textContent = "Thanks for starting your two weeks.";
+        document.title = "Two weeks free | 1APP";
+        var kicker = document.querySelector('.kicker');
+        if (kicker) kicker.textContent = 'Two weeks free';
+        var lead = document.querySelector('.lead');
+        if (lead) lead.textContent = "We'll confirm your business details, set up your 1APP number, and help you forward calls. There is no card, no billing, and no usage costs during the two weeks.";
+        var steps = document.querySelector('.steps');
+        if (steps) {
+          steps.innerHTML = '<li><span class="num">1</span><div><strong>We confirm your business details</strong><p>Use the form below.</p></div></li>'
+            + '<li><span class="num">2</span><div><strong>We set up your 1APP number</strong><p>Then we help you forward calls. The two weeks start when call forwarding goes live.</p></div></li>'
+            + '<li><span class="num">3</span><div><strong>A customer list is optional</strong><p>If call volume is low we may ask for one later. You do not have to provide it. If you do, it goes through the secure upload.</p></div></li>';
+        }
       } else {
         if (name) heading.textContent = "You're in. Thanks for ordering " + name + '.';
         document.title = (name ? name + ' order' : 'Thanks for your order') + ' | 1APP';
@@ -231,8 +254,14 @@
 
       if (slug === 'revenue-reactivation-sprint') {
         var uploadSection = document.getElementById('upload-section');
+        var uploadTitle = document.getElementById('upload-title');
+        uploadTitle.textContent = 'Optional secure upload';
+        var uploadNote = document.createElement('p');
+        uploadNote.className = 'booking-note';
+        uploadNote.textContent = 'A customer list is not required to start. If call volume is low we may ask for one later. You are not obliged to provide it. If you do, use this secure upload.';
+        uploadSection.insertBefore(uploadNote, uploadSection.querySelector('.panel'));
         uploadSection.hidden = false;
-        loadOnboardingForm(document.getElementById('upload-form'), SPRINT_UPLOAD_FORM_ID, 'Upload your contact list');
+        loadOnboardingForm(document.getElementById('upload-form'), SPRINT_UPLOAD_FORM_ID, 'Optional secure upload for a customer list');
       }
 
       var BOOKING_CALENDAR_ID = 'X6hlzdw5iBClzm8yGBNz';

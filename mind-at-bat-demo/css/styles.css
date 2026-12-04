@@ -371,7 +371,6 @@ textarea{min-height:140px;resize:vertical}
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none}
   .marquee-track,.hero-media .hero-fallback{animation:none}
-  .hero-media .hero-video{display:none}
 }
 [hidden]{display:none!important}
 .hero{min-height:min(calc(100svh - 106px),860px)}
@@ -435,3 +434,23 @@ textarea{min-height:140px;resize:vertical}
 
 /* even gap around the home marquee */
 .section.after-marquee{padding-top:0}
+
+/* v13: tiles show full square photo (no top crop), copy sits below */
+.tile{display:flex;flex-direction:column;align-items:stretch;min-height:0;background:var(--panel)}
+@media(min-width:760px){.tile{min-height:0}}
+.tile img{position:static;inset:auto;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center top;z-index:auto}
+.tile:hover img{transform:none}
+.tile::after{display:none}
+.tile-body{padding:24px 24px 28px}
+
+/* v14: swipeable product gallery */
+.gallery-main{touch-action:pan-y;user-select:none}
+.g-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:26px;line-height:38px;cursor:pointer;z-index:2}
+.g-prev{left:10px}.g-next{right:10px}
+.g-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px;z-index:2}
+.g-dots span{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.25);transition:all .2s}
+.g-dots span.on{background:var(--green);width:20px;border-radius:4px}
+
+/* v14: never show native play button on hero video */
+.hero-video{pointer-events:none}
+.hero-video::-webkit-media-controls,.hero-video::-webkit-media-controls-start-playback-button,.hero-video::-webkit-media-controls-overlay-play-button,.hero-video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0!important}
