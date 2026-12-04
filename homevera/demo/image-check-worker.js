@@ -1,0 +1,1 @@
+self.onmessage=async({data:file})=>{try{const bitmap=await createImageBitmap(file);const pixels=bitmap.width*bitmap.height;bitmap.close();if(pixels>24000000)throw Error('Choose an image smaller than 24 megapixels.');self.postMessage({ok:true});}catch(e){self.postMessage({error:e.message||'Unreadable image'});}};
