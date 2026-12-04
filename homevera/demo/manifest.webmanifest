@@ -1,0 +1,15 @@
+{
+  "name": "AuraDome",
+  "short_name": "AuraDome",
+  "description": "Home records, equipment, and maintenance kept on this device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#062A20",
+  "theme_color": "#062A20",
+  "icons": [
+    {"src": "assets/brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/brand/icon-1024.png", "sizes": "1024x1024", "type": "image/png"}
+  ]
+}
