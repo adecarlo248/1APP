@@ -49,7 +49,7 @@
   </url>
   <url>
     <loc>https://use1app.com/blog/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -230,6 +230,24 @@
   <url>
     <loc>https://use1app.com/blog/gps-time-clock-app-trades-crews/</loc>
     <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://use1app.com/blog/rfq-intake-automation-manufacturers/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://use1app.com/blog/two-weeks-free-ai-voice-missed-call-text-back/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://use1app.com/blog/missed-call-cost-calculator-trades/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
