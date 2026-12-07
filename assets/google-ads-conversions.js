@@ -108,6 +108,30 @@
     });
   }
 
+  function isBookDemoPage() {
+    var path = window.location.pathname || '/';
+    path = path.replace(/\/index\.html$/, '');
+    if (path.charAt(path.length - 1) !== '/') path += '/';
+    return path === '/book-demo/';
+  }
+
+  /* form_embed.js marks a booking collected only when the widget posts
+     set-sticky-contacts with userDataKey embedded_iframe_<id>. The _ud
+     message is a contact sync and is not a completed booking. */
+  function trackMetaLead() {
+    if (!isBookDemoPage()) return;
+    if (window.__oneappMetaLeadSent) return;
+    try {
+      if (window.sessionStorage.getItem('oneapp-meta-lead:book-demo') === '1') return;
+    } catch (error) {}
+    if (typeof window.fbq !== 'function') return;
+    window.__oneappMetaLeadSent = true;
+    try {
+      window.sessionStorage.setItem('oneapp-meta-lead:book-demo', '1');
+    } catch (error) {}
+    window.fbq('track', 'Lead');
+  }
+
   function showLeadConfirmation(frame, source) {
     if (source !== 'revenue-reactivation-sprint' && source !== 'get-started-lead') return;
 
@@ -156,6 +180,7 @@
         return;
       }
       track(source, readUserData(event.source));
+      if (source === 'demo-booked') trackMetaLead();
       return;
     }
 
