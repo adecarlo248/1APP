@@ -108,6 +108,13 @@
     });
   }
 
+  var pixelDebug = /(?:^|[?&])pixel_debug=1(?:&|$)/.test(window.location.search || '');
+
+  function pixelDebugLog(label, detail) {
+    if (!pixelDebug || !window.console || !window.console.log) return;
+    window.console.log('[1APP pixel] ' + label, detail);
+  }
+
   function isBookDemoPage() {
     var path = window.location.pathname || '/';
     path = path.replace(/\/index\.html$/, '');
@@ -115,21 +122,67 @@
     return path === '/book-demo/';
   }
 
-  /* form_embed.js marks a booking collected only when the widget posts
-     set-sticky-contacts with userDataKey embedded_iframe_<id>. The _ud
-     message is a contact sync and is not a completed booking. */
+  function metaHostAllowed(origin) {
+    var host = '';
+    try {
+      host = new URL(origin).hostname.toLowerCase();
+    } catch (error) {
+      return false;
+    }
+    function hostIs(name) {
+      return host === name || host.slice(-(name.length + 1)) === '.' + name;
+    }
+    return hostIs('leadconnectorhq.com') || hostIs('msgsndr.com') || hostIs('use1app.com');
+  }
+
+  function messageName(data) {
+    if (typeof data === 'string') return data;
+    if (Array.isArray(data)) return data[0];
+    if (data && typeof data === 'object') {
+      return data.event || data.type || data.name || data.message || data.action || '';
+    }
+    return '';
+  }
+
+  /* The calendar widget posts this after the appointment is created.
+     It is not set-sticky-contacts and it is not highlevel.setHeight. */
+  function isBookingCompleteMessage(data) {
+    var name = String(messageName(data) || '');
+    return name === 'msgsndr-booking-complete' || name === 'booking-complete';
+  }
+
+  function isBookingFrameSource(sourceWindow) {
+    if (!sourceWindow) return false;
+    var frames = document.querySelectorAll('iframe[data-oneapp-conversion-mode="booking"]');
+    for (var i = 0; i < frames.length; i += 1) {
+      if (frames[i].contentWindow === sourceWindow) return true;
+    }
+    return false;
+  }
+
   function trackMetaLead() {
     if (!isBookDemoPage()) return;
-    if (window.__oneappMetaLeadSent) return;
+    if (window.__oneappMetaLeadSent) {
+      pixelDebugLog('Lead skipped', 'already sent');
+      return;
+    }
     try {
-      if (window.sessionStorage.getItem('oneapp-meta-lead:book-demo') === '1') return;
+      if (window.sessionStorage.getItem('oneapp-meta-lead:book-demo') === '1') {
+        window.__oneappMetaLeadSent = true;
+        pixelDebugLog('Lead skipped', 'already sent');
+        return;
+      }
     } catch (error) {}
-    if (typeof window.fbq !== 'function') return;
+    if (typeof window.fbq !== 'function') {
+      pixelDebugLog('Lead skipped', 'fbq missing');
+      return;
+    }
     window.__oneappMetaLeadSent = true;
     try {
       window.sessionStorage.setItem('oneapp-meta-lead:book-demo', '1');
     } catch (error) {}
     window.fbq('track', 'Lead');
+    pixelDebugLog('Lead fired', 'msgsndr-booking-complete');
   }
 
   function showLeadConfirmation(frame, source) {
@@ -159,6 +212,11 @@
   };
 
   window.addEventListener('message', function (event) {
+    if (pixelDebug) pixelDebugLog('message', { origin: event.origin, data: event.data });
+    if (metaHostAllowed(event.origin) && isBookingCompleteMessage(event.data)) {
+      if (!event.source || isBookingFrameSource(event.source)) trackMetaLead();
+    }
+
     if (trustedOrigins.indexOf(event.origin) === -1) return;
     if (!Array.isArray(event.data) || event.data[0] !== 'set-sticky-contacts') return;
 
@@ -180,7 +238,6 @@
         return;
       }
       track(source, readUserData(event.source));
-      if (source === 'demo-booked') trackMetaLead();
       return;
     }
 
