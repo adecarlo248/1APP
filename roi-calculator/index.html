@@ -49,8 +49,8 @@ fbq('track', 'PageView');
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     :root{--navy:#062653;--navy-2:#0a3f70;--navy-3:#031a39;--gold:#d4a72c;--gold-2:#f2cd57;--cyan:#22c7ef;--ink:#13233d;--muted:#586a81;--line:#dce4ee;--soft:#f5f8fc;--white:#fff;--green:#0e8b65;--danger:#9f1239;--shadow:0 18px 50px rgba(6,38,83,.12)}
-    html{scroll-behavior:smooth}
-    body{background:#fff;color:var(--ink);font-family:'Plus Jakarta Sans',Arial,sans-serif;line-height:1.55}
+    html{scroll-behavior:smooth;overflow-x:hidden}
+    body{background:#fff;color:var(--ink);font-family:'Plus Jakarta Sans',Arial,sans-serif;line-height:1.55;overflow-x:hidden}
     h1,h2,h3{font-family:Sora,'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em}
     a{color:inherit}
     img{max-width:100%;height:auto}
@@ -111,6 +111,10 @@ fbq('track', 'PageView');
     .dormant-line{margin-top:10px;color:var(--navy);font-size:1.05rem;font-weight:700;line-height:1.4}
     .dormant-line strong{font-family:Sora,sans-serif;font-size:1.45rem;overflow-wrap:anywhere}
     .disclaimer{margin-top:16px}
+    .lead-copy{margin-top:22px}
+    .lead-copy h2{margin-top:0;color:var(--navy);font-size:1.2rem;line-height:1.3}
+    .lead-form{margin-top:12px;height:547px;max-width:100%}
+    .lead-form iframe{display:block;width:100%;height:100%;border:none;border-radius:8px}
     .result-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
     .result-actions .btn{width:100%;min-height:52px}
     .text-btn{display:inline-flex;margin-top:14px;padding:8px 0;border:0;background:none;color:var(--navy);font:800 .9rem 'Plus Jakarta Sans',sans-serif;text-decoration:underline;cursor:pointer}
@@ -176,25 +180,6 @@ fbq('track', 'PageView');
           <p class="summary" data-error-summary hidden></p>
 
           <fieldset>
-            <legend>Your details</legend>
-            <div class="field">
-              <label for="lead-name">Name <span class="req">*</span></label>
-              <input id="lead-name" name="name" data-field="name" type="text" autocomplete="name" autocapitalize="words" required>
-              <p class="error" id="lead-name-error" data-error-for="name"></p>
-            </div>
-            <div class="field">
-              <label for="lead-email">Email <span class="req">*</span></label>
-              <input id="lead-email" name="email" data-field="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="lead-email-error">
-              <p class="error" id="lead-email-error" data-error-for="email"></p>
-            </div>
-            <div class="field">
-              <label for="lead-phone">Phone <span class="optional">Optional</span></label>
-              <input id="lead-phone" name="phone" data-field="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="lead-phone-error">
-              <p class="error" id="lead-phone-error" data-error-for="phone"></p>
-            </div>
-          </fieldset>
-
-          <fieldset>
             <legend>Missed calls or inbound leads</legend>
             <div class="field">
               <label for="missed-per-week">Average missed calls or missed inbound leads per week <span class="req">*</span></label>
@@ -254,6 +239,27 @@ fbq('track', 'PageView');
             <p id="dormant-math" class="math"></p>
           </div>
           <p class="disclaimer">These figures are the arithmetic of the numbers you entered. They are not a forecast, a savings claim, or a statement of what 1APP will bring in.</p>
+          <div class="lead-copy">
+            <h2>Want a copy? We'll send your estimate.</h2>
+            <div class="lead-form">
+              <iframe
+                style="width:100%;height:100%;border:none;border-radius:8px"
+                id="inline-xUVhJzF5eVWNPHr5USkI"
+                data-layout="{'id':'INLINE'}"
+                data-trigger-type="alwaysShow"
+                data-trigger-value=""
+                data-activation-type="alwaysActivated"
+                data-activation-value=""
+                data-deactivation-type="neverDeactivate"
+                data-deactivation-value=""
+                data-form-name="1APP ROI Calculator Lead"
+                data-height="547"
+                data-layout-iframe-id="inline-xUVhJzF5eVWNPHr5USkI"
+                data-form-id="xUVhJzF5eVWNPHr5USkI"
+                title="1APP ROI Calculator Lead"
+              ></iframe>
+            </div>
+          </div>
           <div class="result-actions">
             <a class="btn btn-gold" id="book-audit" data-booking-link href="https://use1app.com/book-demo">Book a free 15-minute discovery call</a>
             <a class="btn btn-navy" href="tel:+12892759420">Call Rod, Sales: (289) 275-9420</a>
@@ -277,5 +283,6 @@ fbq('track', 'PageView');
 
   <script src="/roi-calculator/calculator.js"></script>
   <script>OneAppRoi.mount(document);</script>
+  <script src="https://link.msgsndr.com/js/form_embed.js"></script>
 </body>
 </html>
