@@ -44,12 +44,8 @@ fbq('track', 'PageView');
     .btn-navy{background:#062653;color:#fff;box-shadow:0 8px 24px rgba(6,38,83,.22)}
     .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#031a39,#062653 58%,#075482);color:#fff;padding:56px 0 48px}
     .wrap{width:min(880px,calc(100% - 40px));margin:0 auto}
-    .trial-badge{display:block;max-width:28rem;margin:0;padding:14px 16px;border:1px solid rgba(242,205,87,.5);border-radius:14px;background:rgba(242,205,87,.12)}
-    .trial-badge strong{display:block;color:#f2cd57;font-family:Sora,"Plus Jakarta Sans",sans-serif;font-size:1.05rem;line-height:1.25}
-    .trial-badge .trial-sub{display:block;margin-top:6px;color:#fff;font-weight:700;font-size:.95rem;line-height:1.4}
-    .trial-badge .trial-note{display:block;margin-top:8px;color:#ffe28a;font-size:.92rem;font-weight:700}
-    .trial-after{margin:10px 0 0;max-width:36rem;color:rgba(255,255,255,.75);font-size:.9rem}
-    .hero h1{margin:16px 0 0;max-width:16ch;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;color:#fff}
+    .trial-pill{display:inline-flex;align-items:center;margin:0 0 20px;padding:8px 14px;border:1px solid rgba(242,205,87,.55);border-radius:999px;background:rgba(242,205,87,.16);color:#f2cd57;font-family:Sora,"Plus Jakarta Sans",sans-serif;font-size:.92rem;font-weight:800;line-height:1.2}
+    .hero h1{margin:0;max-width:16ch;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;color:#fff}
     .hero .lead{margin:16px 0 0;max-width:42rem;color:rgba(255,255,255,.8);font-size:1.05rem}
     .expect{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
     .expect li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;color:rgba(255,255,255,.92);font-weight:700}
@@ -93,12 +89,7 @@ fbq('track', 'PageView');
   </header>
   <section class="hero">
     <div class="wrap">
-      <div class="trial-badge">
-        <strong>Start your 14-day free trial</strong>
-        <span class="trial-sub">After 14 days: $1,797 setup + $647/month, plus HST, unless you cancel before day 15.</span>
-        <span class="trial-note">Usage is included free during the 14-day trial. The 15-minute call is free and needs no card.</span>
-      </div>
-      <p class="trial-after">Nothing is charged at the setup meeting. The card is just kept on file. The 14 days begin once your calls forward to your 1APP number on the setup call. On day 15, unless you've cancelled, the $1,797 setup fee and the first month's $647 bill together, plus HST. After that it's $647/month plus HST. Cancel your monthly service anytime, no cancellation fee.</p>
+      <p class="trial-pill">Start your 14-day free trial</p>
       <h1>Book a free 15-minute discovery call</h1>
       <p class="lead">We'll look at missed calls, leads that go cold, and follow-up, then show you what we would set up.</p>
       <ul class="expect">
@@ -114,16 +105,12 @@ fbq('track', 'PageView');
   <section class="trial-faq wrap" aria-labelledby="trial-faq-title">
     <h2 id="trial-faq-title">Trial questions</h2>
     <details>
-      <summary>When are you billed?</summary>
-      <p>After 14 days: $1,797 setup + $647/month, plus HST, unless you cancel before day 15. Day 15 bills the setup fee and the first month. Usage is included free during the 14-day trial. After the first month, if you don't cancel, it continues as an automatic monthly subscription at $647/month plus HST. You can cancel monthly service anytime, with no cancellation fee.</p>
-    </details>
-    <details open>
-      <summary>How do you cancel?</summary>
-      <p>Around day 11 we'll text and email you the exact amount and charge date. Reply to cancel, or tell Rod on his check-in call, and you pay nothing.</p>
+      <summary>How does the 14-day trial billing work?</summary>
+      <p>Nothing is charged at the setup meeting. The card is just kept on file. The 14 days begin once your calls forward to your 1APP number on the setup call. On day 15, unless you've cancelled, the $1,797 setup fee and the first month's $647 bill together, plus HST. After that it's $647/month plus HST. Cancel your monthly service anytime, no cancellation fee. Usage is included free during the 14-day trial.</p>
     </details>
     <details>
-      <summary>When do the 14 days start?</summary>
-      <p>Nothing is charged at the setup meeting. The card is just kept on file. The 14 days begin once your calls forward to your 1APP number on the setup call. On day 15, unless you've cancelled, the $1,797 setup fee and the first month's $647 bill together, plus HST. After that it's $647/month plus HST. Cancel your monthly service anytime, no cancellation fee.</p>
+      <summary>How do you cancel?</summary>
+      <p>Around day 11 we'll text and email you the exact amount and charge date. Reply to cancel, or tell Rod on his check-in call, and you pay nothing.</p>
     </details>
   </section>
   <div class="calendar-wrap">
