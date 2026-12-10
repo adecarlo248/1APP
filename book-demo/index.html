@@ -42,19 +42,19 @@ fbq('track', 'PageView');
     .btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:0;border-radius:11px;padding:13px 19px;font-size:.9rem;font-weight:800;text-decoration:none}
     .btn-gold{background:linear-gradient(135deg,#f2cd57,#d4a72c);color:#062653;box-shadow:0 8px 24px rgba(212,167,44,.28)}
     .btn-navy{background:#062653;color:#fff;box-shadow:0 8px 24px rgba(6,38,83,.22)}
-    .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#031a39,#062653 58%,#075482);color:#fff;padding:56px 0 48px}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#031a39,#062653 58%,#075482);color:#fff;padding:16px 0 10px}
     .wrap{width:min(880px,calc(100% - 40px));margin:0 auto}
-    .trial-pill{display:inline-flex;align-items:center;margin:0 0 20px;padding:8px 14px;border:1px solid rgba(242,205,87,.55);border-radius:999px;background:rgba(242,205,87,.16);color:#f2cd57;font-family:Sora,"Plus Jakarta Sans",sans-serif;font-size:.92rem;font-weight:800;line-height:1.2}
-    .hero h1{margin:0;max-width:16ch;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;color:#fff}
-    .hero .lead{margin:16px 0 0;max-width:42rem;color:rgba(255,255,255,.8);font-size:1.05rem}
-    .expect{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
-    .expect li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;color:rgba(255,255,255,.92);font-weight:700}
+    .trial-pill{display:inline-flex;align-items:center;margin:0 0 10px;padding:6px 12px;border:1px solid rgba(242,205,87,.55);border-radius:999px;background:rgba(242,205,87,.16);color:#f2cd57;font-family:Sora,"Plus Jakarta Sans",sans-serif;font-size:.88rem;font-weight:800;line-height:1.2}
+    .hero h1{margin:0;max-width:16ch;font-size:clamp(1.7rem,6vw,3.2rem);line-height:1.05;color:#fff}
+    .hero-more{margin:4px auto 0}
+    .hero-more .lead{margin:0;max-width:42rem;color:#42546a;font-size:1.05rem}
+    .expect{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+    .expect li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;color:#13233d;font-weight:700}
     .expect span{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:rgba(242,205,87,.16);color:#f2cd57;font-family:Sora,sans-serif;font-size:.85rem}
     .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
     .btn-outline{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;border-radius:11px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:800;text-decoration:none}
-    .calendar-wrap{width:min(880px,calc(100% - 40px));margin:28px auto 56px;padding:18px;border:1px solid #dce4ee;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(6,38,83,.06)}
-    .calendar-wrap h2{margin:0 0 12px;color:#062653;font-size:1.35rem}
-    .trial-faq{margin:28px auto 0}
+    .calendar-wrap{width:min(880px,calc(100% - 40px));margin:8px auto 28px;padding:8px;border:1px solid #dce4ee;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(6,38,83,.06)}
+    .trial-faq{margin:8px auto 40px}
     .trial-faq h2{margin:0 0 8px;color:#062653;font-size:1.35rem}
     .trial-faq details{border-top:1px solid #dce4ee}
     .trial-faq details:last-child{border-bottom:1px solid #dce4ee}
@@ -69,7 +69,8 @@ fbq('track', 'PageView');
       .nav-inner{min-height:64px}
       .brand img{height:43px}
       .btn{padding:12px 15px}
-      .hero{padding:40px 0 36px}
+      .hero{padding:12px 0 6px}
+      .calendar-wrap{margin-top:6px;padding:6px}
       .hero-actions,.btn-outline{width:100%}
     }
   </style>
@@ -91,15 +92,27 @@ fbq('track', 'PageView');
     <div class="wrap">
       <p class="trial-pill">Start your 14-day free trial</p>
       <h1>Book a free 15-minute discovery call</h1>
-      <p class="lead">We'll look at missed calls, leads that go cold, and follow-up, then show you what we would set up.</p>
-      <ul class="expect">
-        <li><span>1</span>Missed calls and follow-up</li>
-        <li><span>2</span>What 1APP would set up</li>
-        <li><span>3</span>You decide what happens next</li>
-      </ul>
-      <div class="hero-actions">
-        <a class="btn-outline" href="tel:+12892759420">Prefer to talk now? Call Rod, Sales: (289) 275-9420</a>
-      </div>
+    </div>
+  </section>
+  <div class="calendar-wrap">
+    <iframe
+      src="https://api.leadconnectorhq.com/widget/bookings/1app-free-demo"
+      style="width:100%;min-height:760px;border:none;border-radius:12px;background:#fff;"
+      id="inline-1app-free-demo"
+      data-oneapp-conversion-source="demo-booked"
+      data-oneapp-conversion-mode="booking"
+      title="Book a free 15-minute discovery call"
+    ></iframe>
+  </div>
+  <section class="hero-more wrap">
+    <p class="lead">We'll look at missed calls, leads that go cold, and follow-up, then show you what we would set up.</p>
+    <ul class="expect">
+      <li><span>1</span>Missed calls and follow-up</li>
+      <li><span>2</span>What 1APP would set up</li>
+      <li><span>3</span>You decide what happens next</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-navy" href="tel:+12892759420">Prefer to talk now? Call Rod, Sales: (289) 275-9420</a>
     </div>
   </section>
   <section class="trial-faq wrap" aria-labelledby="trial-faq-title">
@@ -113,17 +126,6 @@ fbq('track', 'PageView');
       <p>Around day 11 we'll text and email you the exact amount and charge date. Reply to cancel, or tell Rod on his check-in call, and you pay nothing.</p>
     </details>
   </section>
-  <div class="calendar-wrap">
-    <h2>Choose a time</h2>
-    <iframe
-      src="https://api.leadconnectorhq.com/widget/bookings/1app-free-demo"
-      style="width:100%;min-height:760px;border:none;border-radius:12px;background:#fff;"
-      id="inline-1app-free-demo"
-      data-oneapp-conversion-source="demo-booked"
-      data-oneapp-conversion-mode="booking"
-      title="Book a free 15-minute discovery call"
-    ></iframe>
-  </div>
   <footer>
     <div class="footer-inner">
       <a href="tel:+12892759420">Call Rod, Sales: (289) 275-9420</a>
@@ -135,7 +137,5 @@ fbq('track', 'PageView');
   </footer>
   <script src="/assets/google-ads-conversions.js"></script>
   <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
-  <!-- 1APP Chat Widget -->
-  <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a983c9507a2e8b0275404d7" data-source="WEB_USER"></script>
 </body>
 </html>
