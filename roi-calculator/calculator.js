@@ -107,23 +107,17 @@
     return base;
   }
 
+  function estimateSummary(input, monthlyText, dormant) {
+    var job = parseNumber(input.jobValue);
+    var text = 'Est. ' + monthlyText + '/mo recovered; inputs: ' + formatInputNumber(input.missedPerWeek) + '/wk, ' + formatInputNumber(input.conversionRate) + '% close, ' + formatMoney(job.value) + ' job';
+    if (dormant) {
+      text += '; past ' + formatInputNumber(input.pastCustomers) + ' @ ' + formatInputNumber(input.reactivationRate) + '%';
+    }
+    return text;
+  }
+
   function calculate(input) {
     var errors = {};
-    var name = String(input.name == null ? '' : input.name).trim();
-    var email = String(input.email == null ? '' : input.email).trim();
-    var phone = String(input.phone == null ? '' : input.phone).trim();
-
-    if (!name) errors.name = 'Enter your name.';
-    else if (name.length > 100) errors.name = 'Enter a name under 100 characters.';
-
-    if (!email) errors.email = 'Enter your email.';
-    else if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Enter an email address like name@example.com.';
-
-    if (phone) {
-      var digits = phone.replace(/\D/g, '');
-      if (digits.length < 7 || digits.length > 15) errors.phone = 'Enter a phone number with 7 to 15 digits, or leave it blank.';
-    }
-
     var missed = parseNumber(input.missedPerWeek);
     var rate = parseNumber(input.conversionRate);
     var job = parseNumber(input.jobValue);
@@ -178,11 +172,7 @@
       };
     }
 
-    return {
-      ok: true,
-      errors: {},
-      contact: { name: name, email: email, phone: phone },
-      missed: {
+    var missedModel = {
         weekly: weeklyMoney,
         yearly: yearlyMoney,
         monthly: monthlyMoney,
@@ -190,8 +180,13 @@
         yearlyText: formatMoney(yearlyMoney),
         monthlyText: formatMoney(monthlyMoney),
         explanation: missedExplanation(formatInputNumber(input.missedPerWeek), formatInputNumber(input.conversionRate), job.value, weeklyMoney, yearlyMoney, monthlyMoney)
-      },
-      dormant: dormant
+      };
+    return {
+      ok: true,
+      errors: {},
+      missed: missedModel,
+      dormant: dormant,
+      summary: estimateSummary(input, missedModel.monthlyText, dormant)
     };
   }
 
@@ -201,9 +196,6 @@
       return field ? field.value : '';
     }
     return {
-      name: value('name'),
-      email: value('email'),
-      phone: value('phone'),
       missedPerWeek: value('missedPerWeek'),
       conversionRate: value('conversionRate'),
       jobValue: value('jobValue'),
@@ -264,6 +256,12 @@
       } else {
         dormantBlock.hidden = true;
       }
+    }
+
+    var frame = doc.getElementById('inline-xUVhJzF5eVWNPHr5USkI');
+    if (frame && model.summary) {
+      var src = 'https://api.leadconnectorhq.com/widget/form/xUVhJzF5eVWNPHr5USkI?roi_estimate=' + encodeURIComponent(model.summary);
+      if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
     }
 
     var booking = bookingUrl(doc.location ? doc.location.search : '');
