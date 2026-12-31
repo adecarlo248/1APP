@@ -28,7 +28,11 @@
   $$(".chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       filter = chip.dataset.filter;
-      $$(".chip").forEach((c) => c.classList.toggle("is-on", c === chip));
+      $$(".chip").forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle("is-on", on);
+        c.setAttribute("aria-pressed", String(on));
+      });
       render();
     });
   });
@@ -54,12 +58,31 @@
   });
 
   const heroVideo = $(".hero-video");
+  const heroMedia = $(".hero-media");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+  const saveData = Boolean(conn.saveData) || /(^|-)2g$/.test(conn.effectiveType || "");
   if (heroVideo) {
     heroVideo.muted = true;
+    heroVideo.defaultMuted = true;
     heroVideo.playsInline = true;
-    const play = () => heroVideo.play().catch(() => {});
-    play();
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) play(); });
+    heroVideo.setAttribute("muted", "");
+    heroVideo.setAttribute("playsinline", "");
+    if (reduce || saveData) {
+      heroVideo.removeAttribute("autoplay");
+      heroVideo.pause();
+      if (heroMedia) heroMedia.classList.add("is-fallback");
+    } else {
+      const play = () => heroVideo.play().catch(() => {
+        if (heroMedia) heroMedia.classList.add("is-fallback");
+      });
+      heroVideo.addEventListener("playing", () => {
+        const fallback = $(".hero-fallback");
+        if (fallback) fallback.style.opacity = "0";
+      });
+      play();
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) play(); });
+    }
   }
 
   const promo = $("#promoVideo");
@@ -73,7 +96,6 @@
 
   const stage = $("[data-mascot]");
   const pupils = $$(".pupil");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (stage && !reduce) {
     window.addEventListener("pointermove", (e) => {
       const rect = stage.getBoundingClientRect();
@@ -106,6 +128,7 @@
     const data = new FormData(form);
     const name = String(data.get("name") || "").trim();
     const phone = String(data.get("phone") || "").trim();
+    const email = String(data.get("email") || "").trim();
     const address = String(data.get("address") || "").trim();
     const service = String(data.get("service") || "").trim();
     const message = String(data.get("message") || "").trim();
@@ -118,6 +141,11 @@
     if (digits.length < 10) {
       error.hidden = false;
       error.textContent = "Please enter a phone number with at least 10 digits.";
+      return;
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      error.hidden = false;
+      error.textContent = "Please enter a valid email, or leave email blank.";
       return;
     }
     error.hidden = true;
