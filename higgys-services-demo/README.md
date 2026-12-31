@@ -19,5 +19,6 @@ Then open http://localhost:8765/
 
 - Relative paths only, so the folder works under `/higgys-services-demo/`.
 - The quote form validates in the browser and shows a thank-you state. It does not submit anywhere.
+- `llms.txt` lists the owner, NAP, hours, service area, all 32 services, and services this business does not offer.
 - Book a free assessment opens the existing LeadConnector calendar in a new tab.
 - Pages are `noindex,nofollow`.
