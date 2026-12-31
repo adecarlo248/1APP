@@ -56,6 +56,7 @@ p { margin: 0 0 1rem; }
 }
 .kicker.light { color: #f3c48a; }
 .lead { font-size: 1.12rem; color: var(--muted); }
+.hero .lead { color: #e7efe9; }
 .muted { color: var(--muted); }
 .demo-badge {
   position: fixed;
@@ -274,11 +275,16 @@ p { margin: 0 0 1rem; }
 }
 .service-card h3 { font-size: 1.45rem; margin: 0; }
 .service-card p { margin: 0; color: var(--muted); }
-.service-card button {
+.service-card h3 a { text-decoration: none; }
+.service-card { scroll-margin-top: 96px; }
+.service-cta {
   margin-top: auto; align-self: start;
-  border: 0; background: transparent; color: var(--orange-deep);
-  font-weight: 800; cursor: pointer; padding: 0;
+  color: var(--orange-deep); font-weight: 800; text-decoration: none;
 }
+.subscribe-line {
+  margin: 18px 0 0; font-weight: 800; color: var(--green-800);
+}
+#services, #quote, #faq, #contact, #about, #areas, #video, #how { scroll-margin-top: 88px; }
 
 .emergency {
   background:
