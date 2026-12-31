@@ -57,33 +57,7 @@
     }
   });
 
-  const heroVideo = $(".hero-video");
-  const heroMedia = $(".hero-media");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
-  const saveData = Boolean(conn.saveData) || /(^|-)2g$/.test(conn.effectiveType || "");
-  if (heroVideo) {
-    heroVideo.muted = true;
-    heroVideo.defaultMuted = true;
-    heroVideo.playsInline = true;
-    heroVideo.setAttribute("muted", "");
-    heroVideo.setAttribute("playsinline", "");
-    if (reduce || saveData) {
-      heroVideo.removeAttribute("autoplay");
-      heroVideo.pause();
-      if (heroMedia) heroMedia.classList.add("is-fallback");
-    } else {
-      const play = () => heroVideo.play().catch(() => {
-        if (heroMedia) heroMedia.classList.add("is-fallback");
-      });
-      heroVideo.addEventListener("playing", () => {
-        const fallback = $(".hero-fallback");
-        if (fallback) fallback.style.opacity = "0";
-      });
-      play();
-      document.addEventListener("visibilitychange", () => { if (!document.hidden) play(); });
-    }
-  }
 
   const promo = $("#promoVideo");
   const playBtn = $("#playPromo");
@@ -103,7 +77,6 @@
       const cy = rect.top + rect.height / 2;
       const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 180));
       const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 180));
-      stage.style.transform = `translateY(0) rotateX(${(-dy * 6).toFixed(2)}deg) rotateY(${(dx * 8).toFixed(2)}deg)`;
       pupils.forEach((p) => {
         p.style.transform = `translate(${(dx * 4).toFixed(1)}px, ${(dy * 3).toFixed(1)}px)`;
       });

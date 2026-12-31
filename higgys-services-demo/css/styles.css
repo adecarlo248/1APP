@@ -144,23 +144,13 @@ p { margin: 0 0 1rem; }
 .hero {
   position: relative;
   color: #f7f4ec;
-  background: var(--green-950);
+  background-color: #072018;
+  background-image:
+    radial-gradient(ellipse at 88% 12%, rgba(47, 155, 224, 0.14), transparent 36%),
+    radial-gradient(ellipse at 8% 88%, rgba(240, 138, 40, 0.08), transparent 32%),
+    linear-gradient(165deg, #0d3a2c 0%, #072018 52%, #051610 100%);
   overflow: hidden;
   padding: 28px 0 40px;
-}
-.hero-media, .hero-shade { position: absolute; inset: 0; }
-.hero-fallback, .hero-video {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-}
-.hero-fallback { opacity: 0.42; }
-.hero-video { opacity: 0.38; }
-.hero-media.is-fallback .hero-video { display: none; }
-.hero-shade {
-  background:
-    radial-gradient(circle at 80% 20%, rgba(47, 155, 224, 0.28), transparent 32%),
-    linear-gradient(180deg, rgba(6,25,18,0.35), rgba(6,25,18,0.88));
 }
 .hero-grid {
   position: relative;
@@ -172,8 +162,8 @@ p { margin: 0 0 1rem; }
   display: flex; flex-wrap: wrap; gap: 8px;
 }
 .hero-pills li {
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.22);
   border-radius: 999px; padding: 8px 12px; font-weight: 800; font-size: 0.92rem;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
@@ -181,10 +171,9 @@ p { margin: 0 0 1rem; }
 .hero-mascot { justify-self: center; text-align: center; }
 .mascot-stage {
   position: relative;
-  width: min(188px, 54vw);
+  width: min(148px, 40vw);
   margin-inline: auto;
-  animation: floaty 4.6s ease-in-out infinite;
-  transform-style: preserve-3d;
+  animation: floaty 5.4s ease-in-out infinite;
 }
 .mascot-stage img {
   width: 100%;
@@ -208,22 +197,21 @@ p { margin: 0 0 1rem; }
 
 @keyframes floaty {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-4px); }
 }
 
-.marquee {
+.service-strip {
+  margin: 0;
+  padding: 12px 16px;
   background: var(--orange);
   color: #1b1004;
-  overflow: hidden;
   border-block: 3px solid #1b1004;
+  text-align: center;
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 3.4vw, 1.35rem);
+  letter-spacing: 0.05em;
+  line-height: 1.35;
 }
-.marquee-track {
-  display: flex; gap: 28px; width: max-content;
-  animation: slide 28s linear infinite;
-  padding: 12px 0; font-family: var(--display); font-size: 1.35rem; letter-spacing: 0.06em;
-}
-.marquee-track span::after { content: " · "; }
-@keyframes slide { to { transform: translateX(-50%); } }
 
 .section { padding: 56px 0; }
 .section-head { display: grid; gap: 12px; margin-bottom: 28px; }
@@ -448,13 +436,29 @@ p { margin: 0 0 1rem; }
 
 .reveal { opacity: 1; transform: none; }
 
+@media (max-width: 979px) {
+  .hero-grid { display: flex; flex-direction: column; gap: 12px; }
+  .hero-mascot { order: -1; }
+  .mascot-caption { margin-top: 2px; }
+}
+
 @media (max-width: 430px) {
-  .hero { padding-top: 14px; padding-bottom: 96px; }
-  .hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.4rem); }
-  .hero .lead { margin-bottom: 0.55rem; }
+  .hero { padding-top: 8px; padding-bottom: 20px; }
+  .hero h1 { font-size: clamp(1.85rem, 8.4vw, 2.3rem); margin-bottom: 0.35rem; }
+  .hero .lead { margin-bottom: 0.4rem; font-size: 1rem; }
+  .mascot-caption { display: none; }
   .hero-pills { margin-bottom: 10px; }
   .hero-actions { margin-bottom: 8px; gap: 8px; }
   .hero-actions .btn { padding: 10px 14px; }
+  .hero-actions .btn-orange { flex: 1 1 100%; justify-content: center; }
+  .hero-actions .btn-light {
+    flex: 1 1 calc(50% - 8px);
+    justify-content: center;
+    padding-inline: 8px;
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+  .mascot-stage { width: min(92px, 28vw); }
   .phone { width: min(230px, 68vw); }
 }
 
@@ -492,6 +496,6 @@ p { margin: 0 0 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .mascot-stage, .marquee-track { animation: none; }
+  .mascot-stage { animation: none; }
   .btn:hover { transform: none; }
 }
