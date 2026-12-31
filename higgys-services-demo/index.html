@@ -548,12 +548,11 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <p class="demo-badge">Demo by 1APP — not the live site</p>
-
   <header class="site-header" id="top">
+    <p class="demo-badge">Demo by 1APP — not the live site</p>
     <div class="wrap nav">
       <a class="brand" href="#top">
-        <img src="assets/mascot.webp" alt="" width="56" height="59">
+        <img class="mascot-img" src="assets/mascot.webp" alt="" width="840" height="888">
         <span>
           <strong>Higgy's Services</strong>
           <small>Cleaning · Restoration · Remediation</small>
@@ -578,7 +577,10 @@
   <main id="main">
     <section class="hero" id="hero">
       <div class="hero-media" aria-hidden="true">
-        <video class="hero-video" src="assets/hero-loop.mp4" poster="assets/promo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <img class="hero-fallback" src="assets/promo-poster.webp" alt="" width="720" height="720" fetchpriority="high">
+        <video class="hero-video" poster="assets/promo-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="metadata">
+          <source src="assets/hero-loop.mp4" type="video/mp4">
+        </video>
         <div class="hero-shade"></div>
       </div>
       <div class="wrap hero-grid">
@@ -599,7 +601,7 @@
         </div>
         <div class="hero-mascot" id="heroMascot">
           <div class="mascot-stage" data-mascot>
-            <img src="assets/mascot.webp" alt="Higgy's brain mascot: a blue cartoon brain with a bandage, peace sign, and sneakers." width="840" height="888">
+            <img class="mascot-img" src="assets/mascot.webp" alt="Higgy's brain mascot: a blue cartoon brain with a bandage, peace sign, and sneakers." width="840" height="888" fetchpriority="high">
             <span class="pupil pupil-l" aria-hidden="true"></span>
             <span class="pupil pupil-r" aria-hidden="true"></span>
           </div>
@@ -630,7 +632,7 @@
         <div class="phone reveal">
           <div class="phone-notch" aria-hidden="true"></div>
           <div class="phone-screen">
-            <video id="promoVideo" poster="assets/promo-poster.jpg" playsinline preload="none" controls>
+            <video id="promoVideo" poster="assets/promo-poster.jpg" playsinline webkit-playsinline preload="none" controls>
               <source src="assets/promo.mp4" type="video/mp4">
             </video>
             <button class="play-btn" type="button" id="playPromo" aria-label="Play Higgy's Services video with sound">
@@ -679,13 +681,13 @@
             <span class="sr-only">Search services</span>
             <input id="serviceSearch" type="search" placeholder="Search services, like mould or gutters" autocomplete="off">
           </label>
-          <div class="filters" role="tablist" aria-label="Service groups">
-            <button type="button" class="chip is-on" data-filter="all">All</button>
-            <button type="button" class="chip" data-filter="cleaning">Cleaning</button>
-            <button type="button" class="chip" data-filter="restoration">Restoration</button>
-            <button type="button" class="chip" data-filter="flooring">Flooring</button>
-            <button type="button" class="chip" data-filter="cleanouts">Cleanouts</button>
-            <button type="button" class="chip" data-filter="property">Property</button>
+          <div class="filters" role="group" aria-label="Service groups">
+            <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-filter="cleaning" aria-pressed="false">Cleaning</button>
+            <button type="button" class="chip" data-filter="restoration" aria-pressed="false">Restoration</button>
+            <button type="button" class="chip" data-filter="flooring" aria-pressed="false">Flooring</button>
+            <button type="button" class="chip" data-filter="cleanouts" aria-pressed="false">Cleanouts</button>
+            <button type="button" class="chip" data-filter="property" aria-pressed="false">Property</button>
           </div>
         </div>
         <p class="result-count" id="resultCount" aria-live="polite">32 services</p>
@@ -921,8 +923,8 @@
     <section class="section about" id="about">
       <div class="wrap about-grid">
         <div class="about-visual reveal">
-          <img class="about-photo" src="assets/home-hero.webp" alt="A bright commercial interior with drying equipment on a polished floor." width="1600" height="533" loading="lazy">
-          <img class="about-mascot" src="assets/mascot.webp" alt="" width="840" height="888" loading="lazy">
+          <img class="about-photo" src="assets/home-hero.webp" alt="A bright commercial interior with drying equipment on a polished floor." width="1600" height="533" loading="lazy" decoding="async">
+          <img class="about-mascot mascot-img" src="assets/mascot.webp" alt="" width="840" height="888" loading="lazy" decoding="async">
         </div>
         <div class="reveal">
           <p class="kicker">About Higgy</p>
@@ -1033,7 +1035,8 @@
             <h3>Request a quote</h3>
             <p class="muted">Tell us what you need. We'll follow up after a look at the job.</p>
             <label>Name<input name="name" type="text" autocomplete="name" required></label>
-            <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" inputmode="email"></label>
             <label>Address<input name="address" type="text" autocomplete="street-address" required></label>
             <label>Service
               <select name="service" id="serviceSelect" required>
@@ -1089,7 +1092,7 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <img src="assets/mascot.webp" alt="" width="72" height="76">
+        <img class="mascot-img" src="assets/mascot.webp" alt="" width="840" height="888" loading="lazy" decoding="async">
         <p><strong>Higgy's Services</strong><br>Higgy's Cleaning, Restoration and Remediation Services</p>
         <p>We're on the job so you can put your mind at ease.</p>
       </div>
